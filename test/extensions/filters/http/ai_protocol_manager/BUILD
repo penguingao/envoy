@@ -62,6 +62,20 @@ envoy_extension_cc_test(
 )
 
 envoy_extension_cc_test(
+    name = "ingested_request_payload_state_test",
+    srcs = ["ingested_request_payload_state_test.cc"],
+    extension_names = ["envoy.filters.http.ai_protocol_manager"],
+    deps = [
+        "//source/common/buffer:buffer_lib",
+        "//source/common/stream_info:filter_state_lib",
+        "//source/extensions/filters/http/ai_protocol_manager:ingested_request_payload_state_lib",
+        "//source/extensions/filters/http/ai_protocol_manager:json_with_ext_buf_lib",
+        "//source/extensions/filters/http/ai_protocol_manager:payload_reader_lib",
+        "@nlohmann_json//:json",
+    ],
+)
+
+envoy_extension_cc_test(
     name = "json_readers_test",
     srcs = ["json_readers_test.cc"],
     extension_names = ["envoy.filters.http.ai_protocol_manager"],

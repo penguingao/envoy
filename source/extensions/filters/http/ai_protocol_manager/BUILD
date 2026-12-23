@@ -65,6 +65,20 @@ envoy_cc_library(
 )
 
 envoy_cc_library(
+    name = "ingested_request_payload_state_lib",
+    srcs = ["ingested_request_payload_state.cc"],
+    hdrs = ["ingested_request_payload_state.h"],
+    deps = [
+        ":json_with_ext_buf_lib",
+        ":payload_reader_lib",
+        "//envoy/stream_info:filter_state_interface",
+        "//source/common/common:assert_lib",
+        "@abseil-cpp//absl/container:flat_hash_map",
+        "@abseil-cpp//absl/strings",
+    ],
+)
+
+envoy_cc_library(
     name = "filter_chain_bridge_lib",
     srcs = ["filter_chain_bridge.cc"],
     hdrs = ["filter_chain_bridge.h"],
